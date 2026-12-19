@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>@(ViewData["Title"] ?? "Фотогалерея") · SmartPhotoHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <a class="skip" href="#main">До основного вмісту</a>
+    <header class="masthead">
+        <div class="shell nav">
+            <a class="brand" href="/" aria-label="SmartPhotoHub, головна">
+                <span class="brand-icon" aria-hidden="true">✦</span>
+                <span>SmartPhoto<span class="brand-accent">Hub</span></span>
+            </a>
+            <nav aria-label="Основна навігація">
+                <a class="nav-home" href="/">Галерея</a>
+                <a class="button primary" href="/photos/upload" data-testid="upload-link"><span aria-hidden="true">＋</span> Додати фото</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main" class="shell">
+        @RenderBody()
+    </main>
+    <footer class="shell footer">
+        <p>SmartPhotoHub <span>·</span> IT STEP</p>
+        <p>Навчальний проєкт з аналізу зображень</p>
+    </footer>
+</body>
+</html>

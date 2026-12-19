@@ -1,0 +1,26 @@
+{
+  "decoder_model_quantized.onnx": {
+    "url": "https://huggingface.co/Xenova/vit-gpt2-image-captioning/resolve/077550ae0729f9af280c9d885ea9b0380fc8e815/onnx/decoder_model_quantized.onnx?download=true",
+    "sha256": "4cd3a527b1acd9893dec2ef8f02b5e759c0365e365976a2f44313c6095a8a256"
+  },
+  "encoder_model_quantized.onnx": {
+    "url": "https://huggingface.co/Xenova/vit-gpt2-image-captioning/resolve/077550ae0729f9af280c9d885ea9b0380fc8e815/onnx/encoder_model_quantized.onnx?download=true",
+    "sha256": "6f6e2e27c11303cf533682184543333e7ecb930a734197a0272a1e408aba2766"
+  },
+  "generation_config.json": {
+    "url": "https://huggingface.co/Xenova/vit-gpt2-image-captioning/resolve/077550ae0729f9af280c9d885ea9b0380fc8e815/generation_config.json?download=true",
+    "sha256": "997e1f943576edcc46e1b93078ec0e72054a62b4c7f521da42a1eab43c4c1d0c"
+  },
+  "preprocessor_config.json": {
+    "url": "https://huggingface.co/Xenova/vit-gpt2-image-captioning/resolve/077550ae0729f9af280c9d885ea9b0380fc8e815/preprocessor_config.json?download=true",
+    "sha256": "76304e9a1deb0d5f78349a57ad9d8057f36476c29bd292e907e2e8c451c93e9d"
+  },
+  "tokenizer.json": {
+    "url": "https://huggingface.co/Xenova/vit-gpt2-image-captioning/resolve/077550ae0729f9af280c9d885ea9b0380fc8e815/tokenizer.json?download=true",
+    "sha256": "6e785cd4f004c9291dadeba7d8d1c2871318d368a1cfcd416c0571dcd8f11413"
+  },
+  "yolox_nano.onnx": {
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
+    "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d"
+  }
+}

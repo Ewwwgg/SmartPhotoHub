@@ -1,0 +1,49 @@
+@model Photo
+@{
+    ViewData["Title"] = "Деталі фото";
+    var uk = CultureInfo.GetCultureInfo("uk-UA");
+}
+<div class="flow">
+    <a class="back" href="/">← До галереї</a>
+    <section class="details">
+        <div class="detail-image"><img src="/photos/@Model.Id/image" alt="@Model.Description" data-testid="detail-image"></div>
+        <article class="panel" data-testid="photo-details">
+            <p class="eyebrow">РЕЗУЛЬТАТ АНАЛІЗУ</p>
+            <h1>@Model.FileName</h1>
+            <p class="detail-date">@Model.UploadedAt.ToLocalTime().ToString("dd MMMM yyyy, HH:mm", uk) · <span data-testid="photo-provider">@(Model.Provider == "Azure" ? "Azure AI Vision" : "Локальна модель")</span></p>
+            <div class="detail-section">
+                <h2>Автоматичний опис</h2>
+                <p class="detail-caption" lang="en" data-testid="description">@Model.Description</p>
+                @if (Model.DescriptionConfidence is double confidence)
+                {
+                    <p class="confidence" data-testid="description-confidence">Впевненість моделі: @confidence.ToString("P1", uk)</p>
+                }
+            </div>
+            <div class="detail-section">
+                <h2>Теги</h2>
+                @if (Model.Tags.Count == 0)
+                {
+                    <p class="muted">Немає тегів.</p>
+                }
+                else
+                {
+                    <ul class="detail-tags">
+                        @foreach (var item in Model.Tags.OrderByDescending(t => t.Confidence))
+                        {
+                            <li><a class="chip" href="/?tag=@Uri.EscapeDataString(item.Name)" data-testid="detail-tag"><span lang="en">@item.Name</span> <span class="confidence">@item.Confidence.ToString("P1", uk)</span></a></li>
+                        }
+                    </ul>
+                }
+            </div>
+            <p class="model-note">Модель повертає результати англійською. Впевненість — оцінка моделі, а не гарантія точності.</p>
+            <details class="delete-panel">
+                <summary data-testid="delete-confirm">Видалити фото</summary>
+                <p>Фото та результати аналізу буде видалено.</p>
+                <form method="post" action="/photos/@Model.Id/delete">
+                    @Html.AntiForgeryToken()
+                    <button class="button danger" type="submit" data-testid="delete-photo">Підтвердити видалення</button>
+                </form>
+            </details>
+        </article>
+    </section>
+</div>

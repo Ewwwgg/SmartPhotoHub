@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Додати фото";
+}
+<div class="flow narrow">
+    <a class="back" href="/">← До галереї</a>
+    <p class="eyebrow">НОВЕ ЗОБРАЖЕННЯ</p>
+    <h1>Додати фото</h1>
+    <p class="muted">Сервіс проаналізує зображення та збереже опис і теги разом із ним.</p>
+    <form method="post" action="/photos/upload" enctype="multipart/form-data" class="panel upload" data-testid="upload-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="validation" role="alert" data-testid="upload-error"></div>
+        <label for="file"><span aria-hidden="true">⇧</span> Обери зображення</label>
+        <p id="file-help">Формати JPEG і PNG, до 8 МБ.</p>
+        <input type="file" id="file" name="file" accept="image/jpeg,image/png" aria-describedby="file-help" required data-testid="upload-file">
+        <button class="button primary" type="submit" data-testid="upload-submit">Завантажити й проаналізувати</button>
+    </form>
+</div>

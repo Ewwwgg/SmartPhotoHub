@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+**/.venv/
+**/__pycache__/
+**/secrets.json
+**/appsettings.Local.json
+.env
+.env.*
+*.log
+.DS_Store

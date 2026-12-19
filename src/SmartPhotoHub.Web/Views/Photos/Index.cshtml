@@ -1,0 +1,94 @@
+@model GalleryView
+@{
+    ViewData["Title"] = "Фотогалерея";
+    var uk = CultureInfo.GetCultureInfo("uk-UA");
+    var azure = string.Equals(Model.Provider, "Azure", StringComparison.OrdinalIgnoreCase);
+}
+<section class="hero" aria-labelledby="gallery-hero">
+    <div>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> ІНТЕЛЕКТУАЛЬНА ФОТОГАЛЕРЕЯ</p>
+        <h1 id="gallery-hero">Кожен кадр<br>щось <em>розповідає.</em></h1>
+        <p>Завантажуй фото, отримуй автоматичні описи й теги та знаходь потрібні кадри в колекції.</p>
+        <span class="mode" data-testid="provider" data-provider="@Model.Provider">@(azure ? "Аналіз · Azure AI Vision" : "Аналіз · локальна модель")</span>
+    </div>
+    <div class="hero-art" aria-hidden="true"><i></i><b></b><span>ЗОБРАЖЕННЯ → ТЕГИ</span></div>
+</section>
+<section class="gallery" aria-labelledby="collection-heading" data-testid="gallery">
+    <div class="gallery-top">
+        <div>
+            <p class="eyebrow">КОЛЕКЦІЯ</p>
+            <h2 id="collection-heading">Зображення</h2>
+        </div>
+        <form method="get" action="/" class="search" role="search">
+            @if (!string.IsNullOrWhiteSpace(Model.Tag))
+            {
+                <input type="hidden" name="tag" value="@Model.Tag">
+            }
+            <label class="sr-only" for="q">Пошук за описом і тегами</label>
+            <input type="search" id="q" name="q" value="@Model.Query" placeholder="Опис або тег" maxlength="120" data-testid="search-input">
+            <button class="button secondary" type="submit" data-testid="search-submit">Знайти</button>
+        </form>
+    </div>
+    @if (Model.PopularTags.Count > 0)
+    {
+        <div class="filter-row" aria-label="Фільтр за тегом">
+            <span>Популярні:</span>
+            <a class="chip @(string.IsNullOrWhiteSpace(Model.Tag) ? "selected" : "")" href="/?q=@Uri.EscapeDataString(Model.Query ?? "")">Усі</a>
+            @foreach (var tag in Model.PopularTags)
+            {
+                var active = string.Equals(Model.Tag, tag, StringComparison.OrdinalIgnoreCase);
+                <a class="chip @(active ? "selected" : "")" href="/?tag=@Uri.EscapeDataString(tag)&amp;q=@Uri.EscapeDataString(Model.Query ?? "")" data-testid="tag-filter" aria-current="@(active ? "true" : null)">@tag</a>
+            }
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Tag) || !string.IsNullOrWhiteSpace(Model.Query))
+    {
+        <div class="filter-banner">
+            <p>Результати@(string.IsNullOrWhiteSpace(Model.Query) ? "" : $" для «{Model.Query}»")@(string.IsNullOrWhiteSpace(Model.Tag) ? "" : $" · тег «{Model.Tag}»")</p>
+            <a href="/" data-testid="clear-filters">Скинути фільтри</a>
+        </div>
+    }
+    @if (Model.Photos.Count == 0)
+    {
+        <div class="empty" data-testid="empty-gallery">
+            <span aria-hidden="true">◇</span>
+            @if (string.IsNullOrWhiteSpace(Model.Query) && string.IsNullOrWhiteSpace(Model.Tag))
+            {
+                <h3>Тут буде твоя колекція</h3>
+                <p>Додай перше фото, щоб отримати опис і теги.</p>
+                <a class="button primary" href="/photos/upload">Завантажити перше фото</a>
+            }
+            else
+            {
+                <h3>Нічого не знайдено</h3>
+                <p>Спробуй інший запит або скинь фільтри.</p>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="model-note">Описи й теги створює модель англійською мовою.</p>
+        <div class="photo-grid">
+            @foreach (var photo in Model.Photos)
+            {
+                <article class="photo-card" data-testid="photo-card">
+                    <a class="photo-link" href="/photos/@photo.Id" data-testid="photo-link">
+                        <img src="/photos/@photo.Id/image" alt="@photo.Description" loading="lazy" width="640" height="420">
+                        <span class="sr-only">Відкрити: @photo.FileName</span>
+                    </a>
+                    <div class="photo-body">
+                        <p class="photo-meta"><span>@photo.UploadedAt.ToLocalTime().ToString("d MMM yyyy", uk)</span><span>@(photo.Provider == "Azure" ? "Azure AI Vision" : "Локальна модель")</span></p>
+                        <h3><a href="/photos/@photo.Id">@photo.FileName</a></h3>
+                        <p class="caption" lang="en">@photo.Description</p>
+                        <div class="tag-list" aria-label="Теги фото">
+                            @foreach (var item in photo.Tags.OrderByDescending(t => t.Confidence).Take(4))
+                            {
+                                <a class="chip" href="/?tag=@Uri.EscapeDataString(item.Name)" data-testid="photo-tag">@item.Name</a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
